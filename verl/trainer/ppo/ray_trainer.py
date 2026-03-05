@@ -71,9 +71,8 @@ from typing import Any, Dict
 def _dump_jsonl_from_env(record: Dict[str, Any]) -> None:
     path = os.environ.get("VERL_GEN_DUMP_PATH")
     if not path:
-        return  # 没设置就不写
-
-    # 可选：控制每次写入的最大条数（你在调用侧做也行）
+        return 
+        
     record["_ts"] = time.time()
 
     os.makedirs(os.path.dirname(path), exist_ok=True)

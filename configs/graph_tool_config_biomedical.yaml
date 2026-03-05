@@ -1,0 +1,57 @@
+tools:
+  - class_name: "verl.tools.graphevolver_tool.CustomGraphTool"
+    config:
+      neo4j_url: "bolt://localhost:7687"
+      neo4j_user: "neo4j"
+      neo4j_password: "loveandpeace"
+      neo4j_database: "neo4j"
+      max_records: 200
+      cypher_timeout_sec: 10
+      timeout_sec: 20
+      default_language: "python"
+      type: "native"
+    tool_schema:
+      type: "function"
+      function:
+        name: "code_interpreter"
+        description: "Execute Python code for querying and analyzing a heterogeneous graph stored in Neo4j. Inside the executed Python, use the provided synchronous function `cypher(query, params=None, limit=None)` (not a separate tool) to run read-only Cypher queries."
+        parameters:
+          type: "object"
+          properties:
+            code:
+              type: "string"
+              description: "Python code can run read-only Cypher queries against Neo4j."
+          required: ["code"]
+
+  - class_name: "verl.tools.graph_retriever_api.FaissRetrieverTool"
+    config:
+      type: "native"
+      graph_json_path: "datasets/biomedical/graph.json"
+      graph_name: 'biomedical'
+      embed_cache: True
+      embed_cache_dir: "retriever_cache/biomedical"
+      base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      api_key: "sk-loveandpeace"
+      embedding_model: "text-embedding-v4"
+      request_batch_size: 10
+      max_retries: 3
+      faiss_gpu: False
+    tool_schema:
+      type: "function"
+      function:
+        name: "node_id_retriever"
+        description: "Retrieve top nodes ids from a heterogeneous graph by semantic similarity (batch). You can use this tool to get target nodes ids first and then continue next steps."
+        parameters:
+          type: "object"
+          properties:
+            queries:
+              type: "array"
+              description: "A list of query strings. Such as ['Nausea', 'MTUS1', 'purine ribonucleoside monophosphate catabolic process']"
+              items:
+                type: "string"
+            topk:
+              type: "integer"
+              description: "Number of retrieved nodes per query. Default is 2."
+              default: 2
+          required: ["queries"]
+
