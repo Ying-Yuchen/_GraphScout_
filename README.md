@@ -31,7 +31,7 @@ _GraphScout_/
 │   └── solver_tools/          # Advanced solver toolkit
 │       ├── graph_retriever_api.py
 │       ├── graphscout_tool.py
-│       └── utils/              # MCP clients, prompts, utilities
+│       └── utils/              
 ├── verl/                      # VERL framework
 ├── requirements_sglang.txt
 └── .gitignore
@@ -43,13 +43,7 @@ _GraphScout_/
 - **Question Generation**: Automated generation of graph-based questions
 - **Clue Analysis**: Intelligent clue extraction for graph reasoning
 - **Solver Tools**: Toolkit for graph solving and retrieval operations
-- **MCP Integration**: Multi-Client Protocol for external tools
 
-### VERL Integration (`verl/`)
-- **Reinforcement Learning**: PPO training, reward modeling, policy optimization
-- **Distributed Computing**: Ray-based distributed training
-- **Model Management**: Checkpoint handling and model loading
-- **Tool Integration**: Extensible tool system for AI agents
 
 
 ## Dependencies
