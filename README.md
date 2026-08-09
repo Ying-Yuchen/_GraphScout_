@@ -9,7 +9,6 @@ GraphScout is a comprehensive framework for graph-based agent systems, combining
 3. **Data Processing** (`dataprocess/`) - Data processing and Neo4j graph database setup
 4. **Datasets** (`datasets/`) - Biomedical and other domain-specific datasets
 
-This repository contains the core code implementation of GraphScout. The complete version will be released on GitHub after organization.
 
 
 ## Project Structure
